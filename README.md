@@ -37,6 +37,8 @@ HTML을 건드리지 않고 `dist/data/*.json`만 고치면 된다.
 - `news.json` — `date`, `title`/`title_ko`, `body`/`body_ko`, `link`(선택).
 - `gallery.json` — `src`(예: `assets/gallery/2026-09-lab.jpg`), `alt`, `caption`/`caption_ko`, `date`(YYYY-MM). 최신순 정렬.
 - `people.json` — `groups[].members[]`에 `member_template` 형식으로 추가. 사진은 `dist/assets/people/이름.jpg` 같은 상대 경로.
+  - `"merged": true` — 분류 제목(박사후연구원·대학원생·학부연구생) 없이 현재 구성원을 한 목록으로 보여 준다. 카드에는 구성원의 `role`이, 없으면 그 사람이 든 그룹의 `role`이 적힌다. 졸업생은 생기면 그 아래에 따로 나온다. `false`로 바꾸면 분류별로 나뉜다.
+  - 사진이 없는 구성원은 사진 자리에 이름 첫 글자가 들어간다. 목록에 사진이 하나도 없으면 한 줄짜리 카드로, 하나라도 있으면 모두 사진 카드로 나온다.
 
 로고: `dist/assets/logo.png`(원본, 푸터), `logo-mark.png`(헤더용 투명 마크), 마크에서 만든 아이콘 `favicon-64.png`·`apple-touch-icon.png`·`icon-512.png`. 마크의 배경은 완전히 투명해야 한다. 흰 배경에서 잘라낸 그대로 두면 알파 1~20의 흰 픽셀이 남아, 검은 헤더에서 마크 둘레에 옅은 사각형으로 비친다. 마크를 바꾸면 `tools/make-icons.ps1 -Clean`으로 그 픽셀을 지우고 아이콘 세 개를 다시 만든 다음, 모든 페이지(`dist/*.html`, `dist/en/*.html`)에서 마크와 아이콘 주소 뒤의 `?v=` 값을 올린다(이 값이 바뀌어야 브라우저가 새 파일을 받는다). 연구 그림은 `dist/assets/research/`(`work/logo/process-assets.ps1`로 원본에서 자름). PI 사진 `dist/assets/people/taehee-kim.jpg`.
 

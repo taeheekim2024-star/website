@@ -113,19 +113,37 @@
     }
   }
 
-  // People groups. While the lab is recruiting, every group except alumni ends with an open seat that links to the Join page.
+  // People. With "merged": true in people.json, everyone now in the lab is shown in one list and each card names the person's position
+  // (the member's own role, or the role of the group they are listed under); alumni get their own block once there are any.
+  // Without it there is one block per group. While the lab is recruiting, the list (or every group except alumni) ends with an open seat
+  // that links to the Join page. A member without a photo gets the first letter of the name in place of the picture; a list where
+  // nobody has a photo is shown as short rows, and a list with photos (class "photos") as photo cards.
   const peopleHost = $('[data-people]');
   if (peopleHost) {
     const data = (await load('./data/people.json')) || { groups: [] };
     const joinHref = lang === 'ko' ? 'join.html' : 'en/join.html';
-    const person = m => `<div class="person">${m.photo ? `<img class="ph" src="${esc(m.photo)}" alt="">` : '<div class="ph"></div>'}<h4>${esc(lang === 'ko' && m.name_ko ? m.name_ko : m.name)}${(lang === 'ko' ? m.name : m.name_ko) ? ` <small>${esc(lang === 'ko' ? m.name : m.name_ko)}</small>` : ''}</h4><p>${esc(pick(m, 'role'))}${m.since ? (lang === 'ko' ? ' · ' + esc(m.since) + '~' : ' · since ' + esc(m.since)) : ''}</p>${pick(m, 'topic') ? `<p>${esc(pick(m, 'topic'))}</p>` : ''}${m.email ? `<p><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ''}</div>`;
+    const person = (m, g) => {
+      const name = (lang === 'ko' ? (m.name_ko || m.name) : (m.name || m.name_ko)) || '';
+      const other = lang === 'ko' ? m.name : m.name_ko;
+      const line = [pick(m, 'role') || (g ? pick(g, 'role') : ''), m.since ? (lang === 'ko' ? m.since + '~' : 'since ' + m.since) : ''].filter(Boolean).map(esc).join(' · ');
+      const text = `<h4>${esc(name)}${other && other !== name ? ` <small>${esc(other)}</small>` : ''}</h4>${line ? `<p>${line}</p>` : ''}${pick(m, 'topic') ? `<p>${esc(pick(m, 'topic'))}</p>` : ''}${m.email ? `<p><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ''}`;
+      return m.photo ? `<div class="person"><img class="ph" src="${esc(m.photo)}" alt="">${text}</div>`
+        : `<div class="person nophoto"><div class="ph" aria-hidden="true">${esc([...name.trim()][0] || '').toUpperCase()}</div><div>${text}</div></div>`;
+    };
     const seat = `<a class="person seat" href="${joinHref}"><div class="ph" aria-hidden="true">+</div><div><h4>${T.seat}</h4><p>${T.join} <span aria-hidden="true">→</span></p></div></a>`;
-    peopleHost.innerHTML = data.groups.map(g => {
-      const open = recruiting && g.id !== 'alumni';
-      const head = `<section class="group" id="${esc(g.id)}"><h3>${esc(pick(g, 'title'))}</h3>`;
-      if (!g.members.length && !open) return g.id === 'alumni' ? `${head}<div class="empty">${T.alumni}</div></section>` : '';
-      return `${head}<div class="people-grid">${g.members.map(person).join('')}${open ? seat : ''}</div></section>`;
-    }).join('');
+    const grid = (members, cards) => `<div class="people-grid${members.some(m => m.photo) ? ' photos' : ''}">${cards}</div>`;
+    const block = (g, body) => `<section class="group" id="${esc(g.id)}"><h3>${esc(pick(g, 'title'))}</h3>${body}</section>`;
+    if (data.merged) {
+      const now = data.groups.filter(g => g.id !== 'alumni'), cards = now.flatMap(g => g.members.map(m => person(m, g))).join('') + (recruiting ? seat : '');
+      peopleHost.innerHTML = (cards ? grid(now.flatMap(g => g.members), cards) : '')
+        + data.groups.filter(g => g.id === 'alumni' && g.members.length).map(g => block(g, grid(g.members, g.members.map(m => person(m)).join('')))).join('');
+    } else {
+      peopleHost.innerHTML = data.groups.map(g => {
+        const open = recruiting && g.id !== 'alumni';
+        if (!g.members.length && !open) return g.id === 'alumni' ? block(g, `<div class="empty">${T.alumni}</div>`) : '';
+        return block(g, grid(g.members, g.members.map(m => person(m)).join('') + (open ? seat : '')));
+      }).join('');
+    }
   }
 
   // FAQ (data/faq.json: q, a, q_ko, a_ko). The section stays hidden while the list is empty.
