@@ -202,20 +202,25 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 .person.seat h4{margin:0 0 2px;font-size:15px}
 .light .person.seat p{font-size:12.5px;color:var(--cyan)}
 .light .person.seat:hover{border-color:var(--cyan);background:#fff}
-/* people: a member without a photo takes the seat's row layout, with the first letter of the name in the circle */
+/* people: three cards to a row on a desktop (site.css gives two, then one, on narrower screens) */
+@media(min-width:901px){.people-grid{grid-template-columns:repeat(3,1fr)}}
+/* a list where nobody has a photo: every member takes the seat's row layout, with the first letter of the name in the circle */
 .person.nophoto{display:flex;align-items:center;gap:14px}
 .light .person.nophoto .ph{flex:0 0 52px;width:52px;height:52px;aspect-ratio:auto;margin:0;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:500;color:#4a5566}
 .person.nophoto>div:last-child,.person.seat>div:last-child{min-width:0}
 .person.nophoto h4{margin:0 0 2px;font-size:15px}
 .light .person.nophoto p{font-size:12.5px}
-/* rows are wider than photo cards, so that a name with its position and starting date stays on one line */
-@media(min-width:901px){.people-grid:not(.photos){grid-template-columns:repeat(3,1fr)}}
-/* in a list where somebody has a photo every card is a photo card: the letter and the seat's plus sign fill the picture's square */
-.light .people-grid.photos .person.nophoto,.light .people-grid.photos .person.seat{display:block}
-.light .people-grid.photos .person.nophoto .ph,.light .people-grid.photos .person.seat .ph{width:100%;height:auto;aspect-ratio:1;margin:0 0 14px;border-radius:6px;font-size:40px;font-weight:300}
-.people-grid.photos .person.nophoto h4,.people-grid.photos .person.seat h4{margin:0 0 4px;font-size:16px}
-.light .people-grid.photos .person.nophoto p{font-size:12px}
-@media(max-width:600px){.people-grid.photos{grid-template-columns:1fr 1fr;gap:12px}.people-grid.photos .person{padding:12px}.light .people-grid.photos .person.nophoto .ph,.light .people-grid.photos .person.seat .ph{font-size:30px}}
+/* a list where somebody has a photo (.photos): large portraits, two to a row on a phone as well.
+   A member without a photo gets the letter in a box of the picture's size */
+.person img.ph{aspect-ratio:4/5}
+.people-grid.photos .person h4{margin:0 0 3px;font-size:17px}
+.light .people-grid.photos .person p{font-size:13px}
+.light .people-grid.photos .person.nophoto{display:block}
+.light .people-grid.photos .person.nophoto .ph{width:100%;height:auto;aspect-ratio:4/5;margin:0 0 14px;border-radius:6px;font-size:40px;font-weight:300}
+@media(max-width:600px){.people-grid.photos{grid-template-columns:1fr 1fr;gap:12px}.people-grid.photos .person{padding:12px}.people-grid.photos .person h4{font-size:15px}.light .people-grid.photos .person p{font-size:12px}}
+/* the open seat in such a list: a box of the picture's size when it stands beside a member, a row across the list when it would start a row alone */
+@media(min-width:901px){.people-grid.photos .person.seat:nth-child(3n+1){grid-column:1/-1}.light .people-grid.photos .person.seat:not(:nth-child(3n+1)){display:block}.light .people-grid.photos .person.seat:not(:nth-child(3n+1)) .ph{width:100%;height:auto;aspect-ratio:4/5;margin:0 0 14px;border-radius:6px;font-size:40px}}
+@media(max-width:900px){.people-grid.photos .person.seat:nth-child(2n+1){grid-column:1/-1}.light .people-grid.photos .person.seat:not(:nth-child(2n+1)){display:block}.light .people-grid.photos .person.seat:not(:nth-child(2n+1)) .ph{width:100%;height:auto;aspect-ratio:4/5;margin:0 0 14px;border-radius:6px;font-size:40px}}
 /* alumni under the single list of current members */
 .people-grid+.group{margin-top:44px}
 @media(max-width:900px){.fit-res{grid-template-columns:1fr;gap:24px}}
