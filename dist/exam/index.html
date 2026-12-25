@@ -64,9 +64,9 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px}
 <main>
   <!-- 머리말은 처음부터 보이게 적어 두고, 시트 설정을 받아 오면 그 값으로 바꾼다 -->
   <header>
-    <h1 id="title">신소재개론 중간고사 시험지 확인</h1>
-    <p id="when" class="sub">11월 2일(월) 15:00–18:00 · 자연과학 1관 406-2호</p>
-    <p id="due" class="sub">예약 마감 11월 2일(월) 12:00</p>
+    <h1 id="title">신소재개론 기말고사 시험지 확인</h1>
+    <p id="when" class="sub">12월 30일(수) 15:00–18:00 · 자연과학 1관 406-2호</p>
+    <p id="due" class="sub">예약 마감 12월 30일(수) 12:00</p>
   </header>
 
   <section id="app">
@@ -321,7 +321,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:-1px}
     });
     $('legend').textContent = one ? '줄 그은 시간은 이미 예약됐어요' : '줄 그은 시간은 자리가 다 찼어요';
     $('full').hidden = free > 0;
-    $('full').textContent = b ? '바꿀 수 있는 시간이 없어요.' : '자리가 다 찼어요. 다음 날 확인 시간을 더 열 예정이니 공지를 확인해 주세요.';
+    $('full').textContent = b ? '바꿀 수 있는 시간이 없어요.' : '자리가 다 찼어요. 확인이 꼭 필요하면 ' + (page.contact || 'taeheekim@dankook.ac.kr') + '로 연락해 주세요.';
     const btn = $('bookBtn');
     btn.hidden = free === 0;
     btn.disabled = !sel;
